@@ -258,6 +258,7 @@ namespace SimpleRecordingTool
             this.btnStart.BackHover = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(124)))), ((int)(((byte)(214)))));
             this.btnStart.Font = new System.Drawing.Font("Microsoft YaHei UI", 10.5F);
             this.btnStart.ForeColor = System.Drawing.Color.White;
+            this.btnStart.IconRatio = 0.8F;
             this.btnStart.IconSvg = "PlayCircleOutlined";
             this.btnStart.Location = new System.Drawing.Point(24, 230);
             this.btnStart.Name = "btnStart";
@@ -277,6 +278,7 @@ namespace SimpleRecordingTool
             this.btnStop.DefaultBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
             this.btnStop.Font = new System.Drawing.Font("Microsoft YaHei UI", 10.5F);
             this.btnStop.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(33)))), ((int)(((byte)(41)))));
+            this.btnStop.IconRatio = 0.8F;
             this.btnStop.IconSvg = "StopOutlined";
             this.btnStop.Location = new System.Drawing.Point(198, 230);
             this.btnStop.Name = "btnStop";
@@ -292,6 +294,7 @@ namespace SimpleRecordingTool
             this.btnSave.BackHover = System.Drawing.Color.FromArgb(((int)(((byte)(61)))), ((int)(((byte)(124)))), ((int)(((byte)(214)))));
             this.btnSave.Font = new System.Drawing.Font("Microsoft YaHei UI", 10.5F);
             this.btnSave.ForeColor = System.Drawing.Color.White;
+            this.btnSave.IconRatio = 0.8F;
             this.btnSave.IconSvg = "SaveOutlined";
             this.btnSave.Location = new System.Drawing.Point(372, 230);
             this.btnSave.Name = "btnSave";
