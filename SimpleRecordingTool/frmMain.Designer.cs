@@ -31,6 +31,7 @@ namespace SimpleRecordingTool
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMain));
             this.hdrBar = new AntdUI.PageHeader();
+            this.btn_mode = new AntdUI.Button();
             this.btnPin = new AntdUI.Button();
             this.lblSourceCaption = new AntdUI.Label();
             this.cmbSource = new AntdUI.Select();
@@ -55,6 +56,7 @@ namespace SimpleRecordingTool
             // 
             this.hdrBar.CancelButton = true;
             this.hdrBar.CloseSize = 44;
+            this.hdrBar.Controls.Add(this.btn_mode);
             this.hdrBar.Controls.Add(this.btnPin);
             this.hdrBar.DividerColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(240)))), ((int)(((byte)(243)))));
             this.hdrBar.DividerShow = true;
@@ -72,6 +74,30 @@ namespace SimpleRecordingTool
             this.hdrBar.Text = "录音";
             this.hdrBar.UseTextBold = false;
             // 
+            // btn_mode
+            // 
+            this.btn_mode.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_mode.AutoToggle = true;
+            this.btn_mode.BackActive = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
+            this.btn_mode.BackHover = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(243)))), ((int)(((byte)(245)))));
+            this.btn_mode.DefaultBack = System.Drawing.Color.White;
+            this.btn_mode.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(89)))), ((int)(((byte)(105)))));
+            this.btn_mode.ForeHover = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(33)))), ((int)(((byte)(41)))));
+            this.btn_mode.IconRatio = 0.8F;
+            this.btn_mode.IconSvg = "SunOutlined";
+            this.btn_mode.Location = new System.Drawing.Point(425, -1);
+            this.btn_mode.Name = "btn_mode";
+            this.btn_mode.Radius = 0;
+            this.btn_mode.Size = new System.Drawing.Size(44, 44);
+            this.btn_mode.TabIndex = 1;
+            this.btn_mode.ToggleBack = System.Drawing.Color.FromArgb(((int)(((byte)(234)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.btn_mode.ToggleBackActive = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
+            this.btn_mode.ToggleBackHover = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(243)))), ((int)(((byte)(245)))));
+            this.btn_mode.ToggleFore = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(102)))), ((int)(((byte)(195)))));
+            this.btn_mode.ToggleIconSvg = "MoonOutlined";
+            this.btn_mode.WaveSize = 0;
+            this.btn_mode.ToggleChanged += new AntdUI.BoolEventHandler(this.btn_mode_ToggleChanged);
+            // 
             // btnPin
             // 
             this.btnPin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -83,7 +109,7 @@ namespace SimpleRecordingTool
             this.btnPin.ForeHover = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(33)))), ((int)(((byte)(41)))));
             this.btnPin.IconRatio = 0.8F;
             this.btnPin.IconSvg = "PushpinOutlined";
-            this.btnPin.Location = new System.Drawing.Point(425, -1);
+            this.btnPin.Location = new System.Drawing.Point(381, -1);
             this.btnPin.Name = "btnPin";
             this.btnPin.Radius = 0;
             this.btnPin.Size = new System.Drawing.Size(44, 44);
@@ -197,7 +223,7 @@ namespace SimpleRecordingTool
             this.lblLevelCaption.Name = "lblLevelCaption";
             this.lblLevelCaption.Size = new System.Drawing.Size(56, 18);
             this.lblLevelCaption.TabIndex = 3;
-            this.lblLevelCaption.Text = "输入电平";
+            this.lblLevelCaption.Text = "录音音量";
             // 
             // prgLevel
             // 
@@ -243,9 +269,9 @@ namespace SimpleRecordingTool
             // 
             // btnStop
             // 
-            this.btnStop.BackActive = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
+            this.btnStop.BackActive = System.Drawing.Color.FromArgb(((int)(((byte)(43)))), ((int)(((byte)(102)))), ((int)(((byte)(195)))));
             this.btnStop.BackColor = System.Drawing.Color.White;
-            this.btnStop.BackHover = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(243)))), ((int)(((byte)(245)))));
+            this.btnStop.BackHover = System.Drawing.Color.FromArgb(((int)(((byte)(78)))), ((int)(((byte)(89)))), ((int)(((byte)(105)))));
             this.btnStop.BorderWidth = 1F;
             this.btnStop.DefaultBack = System.Drawing.Color.White;
             this.btnStop.DefaultBorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(231)))), ((int)(((byte)(235)))));
@@ -339,5 +365,6 @@ namespace SimpleRecordingTool
         private AntdUI.Button btnSave;
         private System.Windows.Forms.Timer tmrUpdate;
         private System.Windows.Forms.SaveFileDialog dlgSave;
+        private AntdUI.Button btn_mode;
     }
 }

@@ -48,6 +48,12 @@ namespace SimpleRecordingTool
             public Color SecondaryHover;
             public Color SecondaryActive;
             public Color SecondaryFore;
+            /// <summary>
+            /// 停止按钮悬停态：AntdUI 的 Default+BorderWidth 分支把文字色强制设为 BackHover，
+            /// 因此这里必须是深色，否则文字会随浅灰底色一起变淡至不可见
+            /// </summary>
+            public Color StopHover;
+            public Color StopActive;
             public Color PinToggleBack;
             public Color PinToggleFore;
         }
@@ -75,6 +81,8 @@ namespace SimpleRecordingTool
             SecondaryHover = Color.FromArgb(242, 243, 245),
             SecondaryActive = Color.FromArgb(229, 231, 235),
             SecondaryFore = Color.FromArgb(29, 33, 41),
+            StopHover = Color.FromArgb(78, 89, 105),
+            StopActive = Color.FromArgb(43, 102, 195),
             PinToggleBack = Color.FromArgb(234, 241, 251),
             PinToggleFore = Color.FromArgb(43, 102, 195)
         };
@@ -103,6 +111,8 @@ namespace SimpleRecordingTool
             SecondaryHover = Color.FromArgb(48, 48, 48),
             SecondaryActive = Color.FromArgb(58, 58, 58),
             SecondaryFore = Color.FromArgb(232, 232, 232),
+            StopHover = Color.FromArgb(201, 205, 212),
+            StopActive = Color.FromArgb(91, 147, 232),
             PinToggleBack = Color.FromArgb(30, 42, 61),
             PinToggleFore = Color.FromArgb(91, 147, 232)
         };
@@ -217,6 +227,19 @@ namespace SimpleRecordingTool
             btnPin.ToggleBackActive = p.SecondaryActive;
             btnPin.ToggleFore = p.PinToggleFore;
 
+            // 主题切换按钮：toggle 态用中性色，与置顶按钮的蓝色激活态区分
+            btn_mode.DefaultBack = p.FormBack;
+            btn_mode.BackHover = p.SecondaryHover;
+            btn_mode.BackActive = p.SecondaryActive;
+            btn_mode.ForeColor = p.TextSecondary;
+            btn_mode.ForeHover = p.TextPrimary;
+            btn_mode.ToggleBack = p.SecondaryHover;
+            btn_mode.ToggleBackHover = p.SecondaryHover;
+            btn_mode.ToggleBackActive = p.SecondaryActive;
+            btn_mode.ToggleFore = p.TextPrimary;
+            // 与全局模式同步；值未变化时 Toggle setter 直接返回，不会触发 ToggleChanged 造成递归
+            btn_mode.Toggle = AntdUI.Config.IsDark;
+
             lblSourceCaption.ForeColor = p.TextSecondary;
             cmbSource.BorderColor = p.Border;
             cmbSource.BorderHover = p.Primary;
@@ -253,8 +276,8 @@ namespace SimpleRecordingTool
 
             btnStop.BackColor = p.SecondaryBack;
             btnStop.DefaultBack = p.SecondaryBack;
-            btnStop.BackHover = p.SecondaryHover;
-            btnStop.BackActive = p.SecondaryActive;
+            btnStop.BackHover = p.StopHover;
+            btnStop.BackActive = p.StopActive;
             btnStop.DefaultBorderColor = p.Border;
             btnStop.ForeColor = p.SecondaryFore;
 
@@ -794,8 +817,7 @@ namespace SimpleRecordingTool
                 return true;
             }
 
-            return ConfirmClose("丢弃上一段录音",
-                "上一段录音尚未保存（已录 " + FormatElapsed(_recorder.Elapsed) + "），开始新录制将丢弃它。");
+            return ConfirmClose("丢弃上一段录音", "上一段录音尚未保存（已录 " + FormatElapsed(_recorder.Elapsed) + "），开始新录制将丢弃它。");
         }
 
         /// <summary>
@@ -961,7 +983,7 @@ namespace SimpleRecordingTool
         private bool ConfirmClose(string title, string content)
         {
             content = Environment.NewLine + content + Environment.NewLine;
-            AntdUI.Modal.Config config = new AntdUI.Modal.Config(this, title, content)
+            AntdUI.Modal.Config config = new AntdUI.Modal.Config(this, title, content + Environment.NewLine)
             {
                 Icon = AntdUI.TType.Warn,
                 OkText = "确认",
@@ -1128,6 +1150,27 @@ namespace SimpleRecordingTool
             return hours.ToString("00", CultureInfo.InvariantCulture) + ":"
                 + elapsed.Minutes.ToString("00", CultureInfo.InvariantCulture) + ":"
                 + elapsed.Seconds.ToString("00", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// 主题切换按钮状态变化时切换全局色彩模式
+        /// </summary>
+        /// <param name="sender">事件源</param>
+        /// <param name="e">事件参数，包含切换后的选中状态</param>
+        private void btn_mode_ToggleChanged(object sender, AntdUI.BoolEventArgs e)
+        {
+            // ApplyTheme 里会回写 btn_mode.Toggle，值相同时 setter 直接返回，不会递归
+            if (AntdUI.Config.IsDark == e.Value)
+            {
+                return;
+            }
+
+            // Mode setter 会按新模式重算主色阶并派发 THEME 事件
+            AntdUI.Config.IsDark = e.Value;
+            ApplyTheme();
+
+            // 自绘控件可能残留旧色，强制整窗连同子控件重绘
+            Invalidate(true);
         }
     }
 }

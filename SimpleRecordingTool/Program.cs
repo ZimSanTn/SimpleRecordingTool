@@ -20,7 +20,7 @@ namespace SimpleRecordingTool
 
             // AntdUI 全局配置必须在创建窗体之前完成
             // 强制浅色模式，避免跟随系统深色导致配色失控
-            AntdUI.Config.Mode = AntdUI.TMode.Light;
+            // AntdUI.Config.Mode = AntdUI.TMode.Dark;
             // 关闭焦点边框：Button 的 waveSize 默认 4，聚焦时会用 PrimaryBorder 画一圈描边，
             // 深色模式下是 #15325B，看起来像黑圈
             AntdUI.Config.FocusBorderEnabled = false;
